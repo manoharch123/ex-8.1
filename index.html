@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  #capital {
+    margin-top: 15px;
+    color: blue;        /* Text color */
+    font-weight: bold;  /* Bold text */
+    font-size: 22px;    /* Font size */
+  }
+</style>
+</head>
+<body>
+
+<h2>The select Element</h2>
+
+<p>The select element defines a drop-down list:</p>
+
+<form>
+  <label for="countries">Choose a country:</label>
+  <select id="countries" name="countries" onchange="showCapital()">
+    <option value="">--Select a country--</option>
+    <option value="Washington, D.C.">United States</option>
+    <option value="Ottawa">Canada</option>
+    <option value="London">United Kingdom</option>
+    <option value="Tokyo">Japan</option>
+    <option value="Canberra">Australia</option>
+  </select>
+</form>
+
+<p id="capital"></p>
+
+<script>
+function showCapital() {
+  var select = document.getElementById("countries");
+  var capital = select.value;
+  var display = document.getElementById("capital");
+
+  if (capital === "") {
+    display.textContent = "";
+  } else {
+    display.textContent = "Capital: " + capital;
+  }
+}
+</script>
+
+</body>
+</html>
